@@ -3,170 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ServiceDesk 888 - Lucky Slot Edition</title>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>ServiceDesk 888 — New Year Slot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg: #090b12;
-      --panel: rgba(18, 22, 36, 0.92);
-      --border: rgba(255, 215, 0, 0.35);
-      --gold: #ffd700;
-      --accent: #ff5a1f;
-      --cyan: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --danger: #ef4444;
-      --ok: #22c55e;
+      --gold-1: #fff3b0;
+      --gold-2: #ffd700;
+      --gold-3: #b8860b;
+      --crimson: #8b0000;
+      --fire: #ff4500;
+      --dark: #07050a;
     }
     body {
       font-family: 'Noto Sans Thai', 'Chakra Petch', sans-serif;
       min-height: 100vh;
+      color: #fff;
       background:
-        radial-gradient(circle at 15% 20%, rgba(255, 90, 31, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(255, 215, 0, 0.14), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      padding: 20px;
+        radial-gradient(circle at 50% 10%, rgba(255, 215, 0, 0.22), transparent 38%),
+        radial-gradient(circle at 15% 80%, rgba(255, 69, 0, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(220, 20, 60, 0.2), transparent 42%),
+        var(--dark);
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
     }
-    .app {
+    .cabinet {
       width: 100%;
-      max-width: 1240px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 20px;
-      backdrop-filter: blur(10px);
-    }
-    .brand { display: flex; align-items: baseline; gap: 12px; }
-    .brand h1 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.65rem;
-      color: var(--gold);
-      letter-spacing: 1px;
-    }
-    .brand span { color: var(--muted); font-size: 0.9rem; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-    button {
-      font-family: inherit;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
-    }
-    button:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.15); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--accent), #ff9f1c);
-      border: none;
-      color: #0b0d14;
-      font-weight: 700;
-    }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-    .banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      font-size: 0.92rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat .label { font-size: 0.78rem; color: var(--muted); }
-    .stat .val {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-    .slot-frame {
-      background: linear-gradient(180deg, #1b122b, #0c0d14);
-      border: 3px solid var(--gold);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 0 40px rgba(255, 215, 0, 0.18), inset 0 0 28px rgba(0, 0, 0, 0.8);
-    }
-    .slot-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      height: 170px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #06070b;
-      border: 2px solid rgba(255, 90, 31, 0.65);
+      max-width: 1120px;
+      border-radius: 28px;
+      padding: 24px 28px 28px;
+      background: linear-gradient(165deg, rgba(36, 10, 18, 0.96), rgba(14, 10, 24, 0.98));
+      border: 3px solid var(--gold-2);
+      box-shadow:
+        0 0 0 4px rgba(139, 0, 0, 0.65),
+        0 0 60px rgba(255, 215, 0, 0.28),
+        0 28px 80px rgba(0, 0, 0, 0.85);
       position: relative;
     }
-    .slot-container::after {
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+    }
+    .title-wrap h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fffbe0 0%, var(--gold-2) 55%, #e69500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 140, 0, 0.45));
+    }
+    .title-wrap p { color: #ffd180; font-size: 0.92rem; margin-top: 4px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #ffe89e;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 8px 13px;
+      font-weight: 600;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255, 215, 0, 0.18); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-danger { border-color: rgba(255, 99, 99, 0.55); background: rgba(180, 20, 40, 0.35); }
+
+    .banner {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: #fff3b0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 20px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .stage-grid { grid-template-columns: 1fr; } }
+
+    .meter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .meter {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .meter span { display: block; font-size: 0.78rem; color: #cbd5e1; }
+    .meter strong {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.65rem;
+      color: var(--gold-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-bezel {
+      background: linear-gradient(145deg, #5c0914, #25050d 55%, #4a0a14);
+      border: 4px solid var(--gold-2);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 69, 0, 0.28);
+      position: relative;
+    }
+    .payline {
+      position: absolute;
+      left: 12px; right: 12px; top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.85), transparent);
+      z-index: 4;
+      pointer-events: none;
+      box-shadow: 0 0 12px var(--gold-2);
+    }
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      height: 186px;
+      background: #06050a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.45);
+      position: relative;
+    }
+    .reels::after {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      box-shadow: inset 0 28px 26px -12px #06070b, inset 0 -28px 26px -12px #06070b;
+      z-index: 3;
+      box-shadow: inset 0 34px 28px -12px #06050a, inset 0 -34px 28px -12px #06050a;
     }
-    .reel-wrapper { height: 100%; overflow: hidden; border-right: 1px solid rgba(255, 255, 255, 0.08); }
-    .reel-wrapper:last-child { border-right: none; }
-    .reel { display: flex; flex-direction: column; will-change: transform; }
-    .reel-item {
-      height: 170px;
+    .reel-col { height: 100%; overflow: hidden; border-right: 1px solid rgba(255, 215, 0, 0.14); }
+    .reel-col:last-child { border-right: none; }
+    .reel-track { display: flex; flex-direction: column; will-change: transform; }
+    .reel-cell {
+      height: 186px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
@@ -174,246 +179,223 @@
       justify-content: center;
       gap: 6px;
       padding: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .reel-item .sym { font-size: 3rem; }
-    .reel-item .txt { font-size: 1.05rem; font-weight: 700; color: var(--gold); text-align: center; }
+    .reel-cell .emoji { font-size: 3.3rem; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.45)); }
+    .reel-cell .label { font-size: 1.15rem; font-weight: 700; color: var(--gold-1); text-align: center; }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       justify-content: center;
       margin-top: 18px;
     }
-    .btn-spin {
+    .spin-btn {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.35rem;
-      padding: 14px 42px;
+      font-size: 1.45rem;
+      padding: 15px 48px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--gold));
-      color: #090b12;
-      border: none;
-      font-weight: 700;
-      letter-spacing: 1px;
+      border: 2px solid #fff3b0;
+      background: linear-gradient(180deg, #ff7b00 0%, #d92b04 100%);
+      color: #fff;
+      letter-spacing: 1.5px;
+      box-shadow: 0 8px 28px rgba(255, 69, 0, 0.55), 0 0 24px rgba(255, 215, 0, 0.35);
     }
-    .result-box {
+    .spin-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.03); }
+    .undo-btn { padding: 15px 22px; border-radius: 999px; background: rgba(255, 215, 0, 0.14); color: var(--gold-1); }
+
+    .winner-banner {
       margin-top: 16px;
+      min-height: 66px;
+      border-radius: 16px;
       padding: 14px 18px;
-      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--gold);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      min-height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--gold-1);
+      background: linear-gradient(90deg, rgba(139, 0, 0, 0.45), rgba(255, 140, 0, 0.25), rgba(139, 0, 0, 0.45));
+      border: 1px solid rgba(255, 215, 0, 0.5);
     }
-    .history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .history-list {
-      max-height: 410px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.92rem;
-    }
-    .history-item small { color: var(--muted); display: block; font-size: 0.78rem; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
+
+    .history-card {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 20px;
       padding: 16px;
     }
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      background: #121624;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+    .history-card h2 { font-size: 1.05rem; color: var(--gold-2); margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .history-list { max-height: 390px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .h-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.16);
+      font-size: 0.9rem;
     }
-    .modal label { font-size: 0.9rem; color: var(--muted); display: block; margin-bottom: 6px; }
-    .modal input, .modal textarea {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #090b12;
-      color: var(--text);
-      padding: 10px 12px;
-      font-family: inherit;
+    .h-row small { color: #cbd5e1; display: block; font-size: 0.75rem; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .modal-box {
+      width: 100%; max-width: 500px;
+      background: #180c14; border: 2px solid var(--gold-2); border-radius: 20px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-box input, .modal-box textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #09060b; color: #fff; border: 1px solid rgba(255, 215, 0, 0.35); font-family: inherit;
+    }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .confetti {
+      position: fixed; top: -16px; border-radius: 3px; pointer-events: none; z-index: 60;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <h1>ServiceDesk 888</h1>
-        <span>New Year Slot Draw</span>
+  <div class="cabinet">
+    <header class="header">
+      <div class="title-wrap">
+        <h1>🎰 ServiceDesk 888</h1>
+        <p>New Year Lucky Slot — พร้อม Undo & Auto-Save</p>
       </div>
-      <div class="toolbar">
-        <div class="pill"><span class="dot"></span><span id="saveStatus">Auto-saved</span></div>
-        <button id="muteBtn" onclick="toggleMute()">🔊 Sound On</button>
-        <button onclick="openSettings()">⚙️ ตั้งค่าจำนวนคน / รายชื่อ</button>
-        <button onclick="exportCSV()">⬇️ CSV</button>
-        <button onclick="exportJSON()">💾 Backup JSON</button>
-        <button class="btn-danger" onclick="openResetModal()">Reset</button>
+      <div class="top-actions">
+        <span class="chip" id="saveChip">Auto-saved</span>
+        <button id="soundBtn" onclick="toggleSound()">🔊 Sound</button>
+        <button onclick="openModal('settingsModal')">⚙️ จำนวนคน / รายชื่อ</button>
+        <button onclick="exportCSV()">CSV</button>
+        <button onclick="exportJSON()">JSON</button>
+        <button class="btn-danger" onclick="openModal('resetModal')">Reset</button>
       </div>
     </header>
 
-    <div id="recoveryBanner" class="banner">
-      <span id="recoveryText">กู้คืนข้อมูลล่าสุดจากเครื่องแล้ว</span>
-      <button onclick="dismissBanner()">รับทราบ</button>
+    <div class="banner" id="recoveryBanner">
+      <span id="recoveryMsg"></span>
+      <button onclick="document.getElementById('recoveryBanner').style.display='none'">ปิด</button>
     </div>
 
-    <main class="grid">
-      <section class="card">
-        <div class="stats">
-          <div class="stat"><div class="label">จำนวนทั้งหมด</div><div class="val" id="totalStat">52</div></div>
-          <div class="stat"><div class="label">คงเหลือใน Pool</div><div class="val" id="poolStat">52</div></div>
-          <div class="stat"><div class="label">จับไปแล้ว</div><div class="val" id="wonStat">0</div></div>
+    <div class="stage-grid">
+      <section>
+        <div class="meter-row">
+          <div class="meter"><span>ทั้งหมด</span><strong id="mTotal">52</strong></div>
+          <div class="meter"><span>คงเหลือ</span><strong id="mPool">52</strong></div>
+          <div class="meter"><span>จับแล้ว</span><strong id="mWon">0</strong></div>
         </div>
 
-        <div class="slot-frame">
-          <div class="slot-container">
-            <div class="reel-wrapper"><div class="reel" id="reel1"></div></div>
-            <div class="reel-wrapper"><div class="reel" id="reel2"></div></div>
-            <div class="reel-wrapper"><div class="reel" id="reel3"></div></div>
+        <div class="slot-bezel">
+          <div class="payline"></div>
+          <div class="reels">
+            <div class="reel-col"><div class="reel-track" id="track0"></div></div>
+            <div class="reel-col"><div class="reel-track" id="track1"></div></div>
+            <div class="reel-col"><div class="reel-track" id="track2"></div></div>
           </div>
         </div>
 
         <div class="controls">
-          <button class="btn-spin" id="spinBtn" onclick="startSpin()">🎰 SPIN (Space)</button>
-          <button id="undoBtn" onclick="undoLast()" disabled>↩️ Undo Last (Ctrl+Z)</button>
+          <button class="spin-btn" id="spinBtn" onclick="spin()">SPIN (Space)</button>
+          <button class="undo-btn" id="undoBtn" onclick="undoLast()" disabled>↩️ Undo (Ctrl+Z)</button>
         </div>
 
-        <div class="result-box" id="resultBox">พร้อมจับฉลาก — กด SPIN หรือ Spacebar</div>
+        <div class="winner-banner" id="winnerBanner">กด SPIN หรือ Spacebar เพื่อลุ้นรางวัลปีใหม่</div>
       </section>
 
-      <aside class="card">
-        <div class="history-head">
-          <h3>ประวัติผู้โชคดี / Undo</h3>
-          <span id="nextLabel" style="color: var(--cyan); font-size: 0.88rem;">รอบถัดไป: #1</span>
-        </div>
+      <aside class="history-card">
+        <h2><span>ประวัติผู้โชคดี</span><span id="nextTag" style="color:#fff3b0;font-size:0.85rem;">รอบ #1</span></h2>
         <div class="history-list" id="historyList"></div>
       </aside>
-    </main>
+    </div>
   </div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h3>ตั้งค่าจำนวนคนทั้งหมด / รายการ</h3>
-      <div>
-        <label for="totalInput">กรอกจำนวนคนทั้งหมด (สร้างเลข #001 ถึง #N อัตโนมัติ)</label>
-        <input type="number" id="totalInput" min="1" max="5000" value="52" />
-      </div>
-      <div>
-        <label for="customListInput">หรือวางรายชื่อ/รหัสเอง (1 บรรทัดต่อ 1 คน — หากเว้นว่างจะใช้จำนวนคนด้านบน)</label>
-        <textarea id="customListInput" rows="6" placeholder="เช่น&#10;EMP001 สมชาย&#10;EMP002 สมหญิง"></textarea>
-      </div>
-      <div class="modal-actions">
-        <button onclick="closeSettings()">ยกเลิก</button>
-        <button class="btn-gold" onclick="applySettings()">บันทึกและสร้าง Pool ใหม่</button>
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-box">
+      <h3 style="color:var(--gold-2);">ตั้งค่าผู้เข้าร่วม</h3>
+      <label style="font-size:0.88rem;color:#ffd180;">จำนวนคนทั้งหมด (สร้างเลข #001 ถึง #N)</label>
+      <input type="number" id="totalInput" min="1" max="5000" value="52" />
+      <label style="font-size:0.88rem;color:#ffd180;">หรือวางรายชื่อเอง (1 บรรทัดต่อ 1 คน)</label>
+      <textarea id="namesInput" rows="6" placeholder="เว้นว่างเพื่อใช้จำนวนคนด้านบน"></textarea>
+      <div class="modal-foot">
+        <button onclick="closeModal('settingsModal')">ยกเลิก</button>
+        <button class="undo-btn" onclick="applySettings()">บันทึกและเริ่ม Pool ใหม่</button>
       </div>
     </div>
   </div>
 
-  <!-- Reset Confirm Modal -->
-  <div class="modal-backdrop" id="resetModal">
-    <div class="modal">
-      <h3>ยืนยันการ Reset ทั้งหมด</h3>
-      <p style="color: var(--muted); font-size: 0.92rem;">แนะนำให้กด Export CSV หรือ Backup JSON ก่อน เพื่อกันข้อมูลหาย</p>
-      <div class="modal-actions">
-        <button onclick="closeResetModal()">ยกเลิก</button>
-        <button onclick="exportJSON()">💾 Backup JSON ก่อน</button>
-        <button class="btn-danger" onclick="confirmReset()">ยืนยัน Reset</button>
+  <div class="modal-bg" id="resetModal">
+    <div class="modal-box">
+      <h3 style="color:#ff8a8a;">ยืนยัน Reset ทั้งหมด</h3>
+      <p style="font-size:0.9rem;color:#e2e8f0;">แนะนำให้กด JSON เพื่อ Backup ก่อนล้างข้อมูล</p>
+      <div class="modal-foot">
+        <button onclick="closeModal('resetModal')">ยกเลิก</button>
+        <button onclick="exportJSON()">Backup JSON</button>
+        <button class="btn-danger" onclick="resetAll()">ยืนยัน Reset</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'servicedesk_888_slot_v2';
-    const REEL_HEIGHT = 170;
-    const SYMBOLS = ['🍒', '🍋', '🍊', '🍉', '⭐', '💎', '7️⃣', '🔔', '💰', '👑', '🍀', '🎁', '🏆'];
+    const KEY = 'sd888_slot_gold_v1';
+    const CELL_H = 186;
+    const EMOJIS = ['🧧', '🎆', '🥂', '💎', '👑', '🏆', '🎁', '⭐', '🍀', '🔔', '💰', '7️⃣'];
 
     let state = {
-      schemaVersion: 2,
+      v: 1,
       totalCount: 52,
-      useCustomList: false,
+      useCustom: false,
       customNames: [],
       pool: [],
-      history: [], // LIFO stack: { id, label, symbol, drawNumber, at }
+      history: [],
       muted: false,
-      isSpinning: false,
-      updatedAt: null
+      spinning: false
     };
-
     let audioCtx = null;
-    let spinTimer = null;
+    let tickInterval = null;
 
-    function defaultPool(total, useCustom, customNames) {
-      if (useCustom && customNames.length > 0) {
-        return customNames.map((label, i) => ({ id: `c_${i}_${label}`, label, symbol: SYMBOLS[i % SYMBOLS.length] }));
+    function makePool(total, useCustom, names) {
+      if (useCustom && names.length) {
+        return names.map((label, i) => ({ id: `c_${i}_${label}`, label, emoji: EMOJIS[i % EMOJIS.length] }));
       }
-      const pad = String(total).length;
-      return Array.from({ length: total }, (_, i) => {
-        const num = String(i + 1).padStart(Math.max(2, pad), '0');
-        return { id: `n_${i + 1}`, label: `#${num}`, symbol: SYMBOLS[i % SYMBOLS.length] };
-      });
+      const pad = Math.max(2, String(total).length);
+      return Array.from({ length: total }, (_, i) => ({
+        id: `n_${i + 1}`,
+        label: `#${String(i + 1).padStart(pad, '0')}`,
+        emoji: EMOJIS[i % EMOJIS.length]
+      }));
     }
 
-    function saveState() {
-      state.updatedAt = new Date().toISOString();
+    function save() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, isSpinning: false }));
-        const t = new Date(state.updatedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        document.getElementById('saveStatus').textContent = `Saved ${t}`;
-      } catch (e) {
-        document.getElementById('saveStatus').textContent = 'Save error';
-      }
-    }
-
-    function loadState() {
-      const fallbackPool = defaultPool(52, false, []);
-      state.pool = fallbackPool;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.schemaVersion !== 2 || !Array.isArray(parsed.pool)) return;
-        state = { ...state, ...parsed, isSpinning: false };
-        if (state.history.length > 0) {
-          const banner = document.getElementById('recoveryBanner');
-          banner.style.display = 'flex';
-          document.getElementById('recoveryText').textContent =
-            `กู้คืนข้อมูลล่าสุดแล้ว (จับไปแล้ว ${state.history.length} รายการ, คงเหลือ ${state.pool.length})`;
-        }
+        localStorage.setItem(KEY, JSON.stringify({ ...state, spinning: false }));
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('saveChip').textContent = `Saved ${now}`;
       } catch {}
     }
 
-    function dismissBanner() { document.getElementById('recoveryBanner').style.display = 'none'; }
+    function load() {
+      state.pool = makePool(52, false, []);
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!raw || raw.v !== 1 || !Array.isArray(raw.pool)) return;
+        state = { ...state, ...raw, spinning: false };
+        if (state.history.length) {
+          const b = document.getElementById('recoveryBanner');
+          b.style.display = 'flex';
+          document.getElementById('recoveryMsg').textContent =
+            `กู้คืนข้อมูลหลัง Refresh แล้ว — จับไป ${state.history.length} รายการ, คงเหลือ ${state.pool.length}`;
+        }
+      } catch {}
+    }
 
     function ensureAudio() {
       if (state.muted) return null;
@@ -424,10 +406,10 @@
       return audioCtx;
     }
 
-    function toggleMute() {
+    function toggleSound() {
       state.muted = !state.muted;
-      document.getElementById('muteBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound On';
-      saveState();
+      document.getElementById('soundBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound';
+      save();
     }
 
     function playTick() {
@@ -436,204 +418,187 @@
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.value = 520 + Math.random() * 140;
+      osc.frequency.value = 560 + Math.random() * 160;
       g.gain.setValueAtTime(0.05, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
       osc.connect(g).connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.045);
+      osc.start(); osc.stop(ctx.currentTime + 0.05);
     }
 
-    function playWinFanfare() {
+    function playFanfare() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
         setTimeout(() => {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = 'square';
-          osc.frequency.value = freq;
-          g.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.07, ctx.currentTime);
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
           osc.connect(g).connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.24);
-        }, idx * 140);
+          osc.start(); osc.stop(ctx.currentTime + 0.24);
+        }, i * 130);
       });
     }
 
-    function buildReels(targetWinner) {
-      const source = state.pool.length ? state.pool : [{ id: 'empty', label: 'หมดแล้ว', symbol: '🏁' }];
-      ['reel1', 'reel2', 'reel3'].forEach((id, idx) => {
-        const reel = document.getElementById(id);
-        reel.style.transition = 'none';
-        reel.style.transform = 'translateY(0)';
-        reel.innerHTML = '';
+    function burstConfetti() {
+      const colors = ['#ffd700', '#ff4500', '#fff3b0', '#ff1493', '#38bdf8'];
+      for (let i = 0; i < 65; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (6 + Math.random() * 8) + 'px';
+        el.style.height = (10 + Math.random() * 12) + 'px';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+      }
+    }
 
-        const items = [];
-        const cycles = 4 + idx;
-        for (let c = 0; c < cycles; c++) {
-          for (let i = 0; i < source.length; i++) items.push(source[i]);
-        }
-        items.push(targetWinner || source[0]);
-
-        items.forEach((it) => {
-          const div = document.createElement('div');
-          div.className = 'reel-item';
-          div.innerHTML = `<div class="sym">${it.symbol}</div><div class="txt">${escapeHtml(it.label)}</div>`;
-          reel.appendChild(div);
+    function renderTracks(target) {
+      const pool = state.pool.length ? state.pool : [{ id: 'end', label: 'ครบแล้ว', emoji: '🏁' }];
+      [0, 1, 2].forEach((idx) => {
+        const track = document.getElementById(`track${idx}`);
+        track.style.transition = 'none';
+        track.style.transform = 'translateY(0)';
+        track.innerHTML = '';
+        const list = [];
+        for (let c = 0; c < 4 + idx; c++) list.push(...pool);
+        list.push(target || pool[0]);
+        list.forEach((item) => {
+          const cell = document.createElement('div');
+          cell.className = 'reel-cell';
+          cell.innerHTML = `<div class="emoji">${item.emoji}</div><div class="label">${esc(item.label)}</div>`;
+          track.appendChild(cell);
         });
-
-        const stopY = (items.length - 1) * REEL_HEIGHT;
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            reel.style.transition = `transform ${2.4 + idx * 0.65}s cubic-bezier(0.12, 0.82, 0.2, 1)`;
-            reel.style.transform = `translateY(-${stopY}px)`;
-          });
-        });
+        const y = (list.length - 1) * CELL_H;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          track.style.transition = `transform ${2.3 + idx * 0.6}s cubic-bezier(0.12, 0.84, 0.2, 1)`;
+          track.style.transform = `translateY(-${y}px)`;
+        }));
       });
     }
 
-    function startSpin() {
-      if (state.isSpinning || state.pool.length === 0) return;
-      state.isSpinning = true;
-      updateUI();
-
-      const pickIdx = Math.floor(Math.random() * state.pool.length);
-      const winner = state.pool[pickIdx];
-      document.getElementById('resultBox').textContent = 'กำลังสุ่ม...';
-
-      buildReels(winner);
-      spinTimer = setInterval(playTick, 130);
+    function spin() {
+      if (state.spinning || !state.pool.length) return;
+      state.spinning = true;
+      renderUI();
+      const idx = Math.floor(Math.random() * state.pool.length);
+      const winner = state.pool[idx];
+      document.getElementById('winnerBanner').textContent = 'กำลังหมุนวงล้อ...';
+      renderTracks(winner);
+      tickInterval = setInterval(playTick, 130);
 
       setTimeout(() => {
-        clearInterval(spinTimer);
-        state.pool.splice(pickIdx, 1);
+        clearInterval(tickInterval);
+        state.pool.splice(idx, 1);
         const drawNumber = state.history.length + 1;
         state.history.unshift({
-          id: winner.id,
-          label: winner.label,
-          symbol: winner.symbol,
+          ...winner,
           drawNumber,
-          at: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+          time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
         });
-        state.isSpinning = false;
-        saveState();
-        playWinFanfare();
-        document.getElementById('resultBox').textContent = `🎉 รอบที่ #${drawNumber}: ${winner.symbol} ${winner.label}`;
-        updateUI();
-      }, 3850);
+        state.spinning = false;
+        save();
+        playFanfare();
+        burstConfetti();
+        document.getElementById('winnerBanner').textContent = `🎉 รอบที่ #${drawNumber}: ${winner.emoji} ${winner.label}`;
+        renderUI();
+      }, 3750);
     }
 
     function undoLast() {
-      if (state.isSpinning || state.history.length === 0) return;
+      if (state.spinning || !state.history.length) return;
       const last = state.history.shift();
-      state.pool.push({ id: last.id, label: last.label, symbol: last.symbol });
-      saveState();
-      document.getElementById('resultBox').textContent = `↩️ ย้อนรายการ #${last.drawNumber} (${last.label}) กลับเข้า Pool แล้ว`;
-      updateUI();
+      state.pool.push({ id: last.id, label: last.label, emoji: last.emoji });
+      save();
+      document.getElementById('winnerBanner').textContent = `↩️ ย้อนรายการ #${last.drawNumber} (${last.label}) กลับเข้า Pool แล้ว`;
+      renderUI();
     }
 
-    function updateUI() {
-      const total = state.useCustomList ? state.customNames.length : state.totalCount;
-      document.getElementById('totalStat').textContent = total;
-      document.getElementById('poolStat').textContent = state.pool.length;
-      document.getElementById('wonStat').textContent = state.history.length;
-      document.getElementById('nextLabel').textContent =
-        state.pool.length > 0 ? `รอบถัดไป: #${state.history.length + 1}` : 'ครบแล้ว';
-
-      document.getElementById('spinBtn').disabled = state.isSpinning || state.pool.length === 0;
-      document.getElementById('undoBtn').disabled = state.isSpinning || state.history.length === 0;
-      document.getElementById('muteBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound On';
+    function renderUI() {
+      const total = state.useCustom ? state.customNames.length : state.totalCount;
+      document.getElementById('mTotal').textContent = total;
+      document.getElementById('mPool').textContent = state.pool.length;
+      document.getElementById('mWon').textContent = state.history.length;
+      document.getElementById('nextTag').textContent = state.pool.length ? `รอบ #${state.history.length + 1}` : 'ครบแล้ว';
+      document.getElementById('spinBtn').disabled = state.spinning || !state.pool.length;
+      document.getElementById('undoBtn').disabled = state.spinning || !state.history.length;
+      document.getElementById('soundBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound';
 
       const list = document.getElementById('historyList');
-      if (state.history.length === 0) {
-        list.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">ยังไม่มีผู้โชคดี</div>';
+      if (!state.history.length) {
+        list.innerHTML = '<div style="color:#cbd5e1;font-size:0.9rem;">ยังไม่มีรายการที่จับได้</div>';
         return;
       }
       list.innerHTML = state.history.map((h, i) => `
-        <div class="history-item">
-          <div>
-            <strong>#${h.drawNumber} · ${h.symbol} ${escapeHtml(h.label)}</strong>
-            <small>เวลา ${h.at}</small>
-          </div>
-          ${i === 0 ? `<button onclick="undoLast()" ${state.isSpinning ? 'disabled' : ''}>Undo</button>` : ''}
+        <div class="h-row">
+          <div><strong>#${h.drawNumber} · ${h.emoji} ${esc(h.label)}</strong><small>${h.time}</small></div>
+          ${i === 0 ? `<button onclick="undoLast()" ${state.spinning ? 'disabled' : ''}>Undo</button>` : ''}
         </div>
       `).join('');
     }
 
-    function openSettings() {
-      document.getElementById('totalInput').value = state.totalCount;
-      document.getElementById('customListInput').value = state.customNames.join('\n');
-      document.getElementById('settingsModal').style.display = 'flex';
+    function openModal(id) {
+      if (id === 'settingsModal') {
+        document.getElementById('totalInput').value = state.totalCount;
+        document.getElementById('namesInput').value = state.customNames.join('\n');
+      }
+      document.getElementById(id).style.display = 'flex';
     }
-    function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     function applySettings() {
-      const lines = document.getElementById('customListInput').value
-        .split('\n').map(s => s.trim()).filter(Boolean);
+      const names = document.getElementById('namesInput').value.split('\n').map(s => s.trim()).filter(Boolean);
       const total = Math.max(1, Math.min(5000, parseInt(document.getElementById('totalInput').value, 10) || 52));
-      state.useCustomList = lines.length > 0;
-      state.customNames = lines;
-      state.totalCount = state.useCustomList ? lines.length : total;
-      state.pool = defaultPool(state.totalCount, state.useCustomList, state.customNames);
+      state.useCustom = names.length > 0;
+      state.customNames = names;
+      state.totalCount = state.useCustom ? names.length : total;
+      state.pool = makePool(state.totalCount, state.useCustom, state.customNames);
       state.history = [];
-      saveState();
-      closeSettings();
-      document.getElementById('resultBox').textContent = `สร้าง Pool ใหม่ ${state.pool.length} รายการแล้ว`;
-      updateUI();
+      save();
+      closeModal('settingsModal');
+      renderTracks(state.pool[0]);
+      renderUI();
     }
 
-    function openResetModal() { document.getElementById('resetModal').style.display = 'flex'; }
-    function closeResetModal() { document.getElementById('resetModal').style.display = 'none'; }
-    function confirmReset() {
-      localStorage.removeItem(STORAGE_KEY);
+    function resetAll() {
+      localStorage.removeItem(KEY);
       state.history = [];
-      state.pool = defaultPool(state.totalCount, state.useCustomList, state.customNames);
-      saveState();
-      closeResetModal();
-      document.getElementById('resultBox').textContent = 'Reset เรียบร้อย';
-      updateUI();
+      state.pool = makePool(state.totalCount, state.useCustom, state.customNames);
+      save();
+      closeModal('resetModal');
+      renderTracks(state.pool[0]);
+      renderUI();
     }
 
     function exportCSV() {
-      const rows = [['DrawNumber', 'Label', 'Time'], ...state.history.slice().reverse().map(h => [h.drawNumber, h.label, h.at])];
+      const rows = [['Draw', 'Label', 'Time'], ...state.history.slice().reverse().map(h => [h.drawNumber, h.label, h.time])];
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      downloadFile('lucky-draw-winners.csv', 'text/csv;charset=utf-8;', '\uFEFF' + csv);
+      dl('winners.csv', 'text/csv;charset=utf-8;', '\uFEFF' + csv);
     }
-
-    function exportJSON() {
-      downloadFile('lucky-draw-backup.json', 'application/json', JSON.stringify(state, null, 2));
-    }
-
-    function downloadFile(name, type, content) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
+    function exportJSON() { dl('slot-backup.json', 'application/json', JSON.stringify(state, null, 2)); }
+    function dl(name, type, content) {
       const a = document.createElement('a');
-      a.href = url; a.download = name; a.click();
-      URL.revokeObjectURL(url);
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click();
     }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
     window.addEventListener('beforeunload', (e) => {
-      if (state.isSpinning || state.history.length > 0) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
+      if (state.spinning || state.history.length) { e.preventDefault(); e.returnValue = ''; }
     });
-
     document.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      if (e.code === 'Space') { e.preventDefault(); startSpin(); }
+      if (e.code === 'Space') { e.preventDefault(); spin(); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); }
     });
 
-    loadState();
-    buildReels(state.pool[0]);
-    updateUI();
+    load();
+    renderTracks(state.pool[0]);
+    renderUI();
   </script>
 </body>
 </html>
